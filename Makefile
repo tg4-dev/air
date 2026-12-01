@@ -1,9 +1,10 @@
 BINARY_NAME=air
 MAIN_PATH=./src/cmd/main.go
 BUILD_DIR=./bin
+GUI_DIR=./gui
 
 
-.PHONY: all build run test clean lint
+.PHONY: all build run test clean lint gui-dev gui-build gui-run
 
 all: clean lint test build
 
@@ -22,3 +23,12 @@ clean:
 
 lint:
 	golangci-lint run
+
+gui-dev:
+	cd $(GUI_DIR) && wails3 dev
+
+gui-build:
+	cd $(GUI_DIR) && wails3 build
+
+gui-run: gui-build
+	$(GUI_DIR)/bin/$(BINARY_NAME)
